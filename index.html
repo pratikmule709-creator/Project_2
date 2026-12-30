@@ -1,0 +1,1636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Sahyadri Grand Hotel, Pune | Luxury Heritage & Modern Hospitality</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-dark: #141820;
+      --bg-dark-soft: #1d232f;
+      --gold: #c9a84c;
+      --gold-light: #e0c36c;
+      --ivory: #f9f7f2;
+      --ivory-alt: #f0ece2;
+      --text-main: #22262e;
+      --text-muted: #5f6672;
+      --border-light: rgba(201, 168, 76, 0.25);
+      --radius: 12px;
+      --shadow: 0 12px 32px rgba(20, 24, 32, 0.08);
+      --transition: all 0.28s ease;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--ivory);
+      color: var(--text-main);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, .brand-title {
+      font-family: 'Playfair Display', serif;
+      font-weight: 600;
+      line-height: 1.25;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      outline: none;
+    }
+
+    .container {
+      width: 92%;
+      max-width: 1240px;
+      margin: 0 auto;
+    }
+
+    /* Header & Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(20, 24, 32, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(201, 168, 76, 0.3);
+      color: var(--ivory);
+    }
+
+    .nav-wrapper {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 0;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+    }
+
+    .brand-title {
+      font-size: 1.45rem;
+      color: var(--gold);
+      letter-spacing: 0.5px;
+    }
+
+    .brand-sub {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 2.5px;
+      color: #d7d2c8;
+    }
+
+    .nav-menu {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      list-style: none;
+    }
+
+    .nav-item {
+      position: relative;
+    }
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      padding: 10px 14px;
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--ivory);
+      border-radius: 6px;
+      transition: var(--transition);
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      color: var(--gold);
+      background: rgba(201, 168, 76, 0.1);
+    }
+
+    /* Dropdown Menu */
+    .dropdown {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      min-width: 225px;
+      background: var(--bg-dark-soft);
+      border: 1px solid rgba(201, 168, 76, 0.3);
+      border-radius: 10px;
+      padding: 8px 0;
+      list-style: none;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.35);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(10px);
+      transition: var(--transition);
+      z-index: 1001;
+    }
+
+    .nav-item:hover .dropdown {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .dropdown a {
+      display: block;
+      padding: 10px 18px;
+      font-size: 0.88rem;
+      color: #e6e2d8;
+      transition: var(--transition);
+    }
+
+    .dropdown a:hover,
+    .dropdown a.active {
+      background: rgba(201, 168, 76, 0.16);
+      color: var(--gold);
+      padding-left: 22px;
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      color: var(--bg-dark);
+      padding: 10px 22px;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: var(--transition);
+      display: inline-block;
+    }
+
+    .btn-gold:hover {
+      background: var(--gold-light);
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--ivory);
+      border: 1px solid var(--gold);
+      padding: 10px 22px;
+      border-radius: 6px;
+      font-weight: 500;
+      font-size: 0.9rem;
+      transition: var(--transition);
+      display: inline-block;
+    }
+
+    .btn-outline:hover {
+      background: rgba(201, 168, 76, 0.15);
+      color: var(--gold-light);
+    }
+
+    .btn-outline-dark {
+      background: transparent;
+      color: var(--bg-dark);
+      border: 1px solid var(--bg-dark);
+      padding: 9px 18px;
+      border-radius: 6px;
+      font-weight: 500;
+      font-size: 0.88rem;
+      transition: var(--transition);
+      display: inline-block;
+    }
+
+    .btn-outline-dark:hover {
+      background: var(--bg-dark);
+      color: var(--gold);
+    }
+
+    /* Mobile Menu Toggle */
+    .mobile-toggle {
+      display: none;
+      background: transparent;
+      color: var(--gold);
+      font-size: 1.6rem;
+      padding: 4px 8px;
+    }
+
+    .mobile-drawer {
+      display: none;
+      background: var(--bg-dark-soft);
+      border-top: 1px solid rgba(201, 168, 76, 0.25);
+      padding: 16px 20px 24px;
+    }
+
+    .mobile-drawer.open {
+      display: block;
+    }
+
+    .mobile-drawer a {
+      display: block;
+      padding: 9px 0;
+      color: var(--ivory);
+      font-size: 0.95rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .mobile-sub {
+      padding-left: 18px;
+      border-left: 2px solid rgba(201, 168, 76, 0.4);
+      margin: 4px 0 8px 6px;
+    }
+
+    .mobile-sub a {
+      font-size: 0.86rem;
+      color: #d6d0c4;
+      border-bottom: none;
+      padding: 6px 0;
+    }
+
+    /* Page System */
+    .page-section {
+      display: none;
+      animation: fadeIn 0.35s ease;
+    }
+
+    .page-section.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, rgba(20, 24, 32, 0.92), rgba(29, 35, 47, 0.84)),
+                  url('https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+      color: var(--ivory);
+      padding: 110px 0 95px;
+      text-align: center;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      color: var(--gold);
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      margin-bottom: 14px;
+      border: 1px solid rgba(201, 168, 76, 0.45);
+      padding: 6px 16px;
+      border-radius: 30px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.2rem, 5vw, 3.8rem);
+      margin-bottom: 18px;
+      color: #fff;
+    }
+
+    .hero p {
+      max-width: 680px;
+      margin: 0 auto 30px;
+      font-size: 1.05rem;
+      color: #e4dfd5;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    /* Page Banner & Breadcrumbs */
+    .page-banner {
+      background: var(--bg-dark);
+      color: var(--ivory);
+      padding: 52px 0 42px;
+      border-bottom: 2px solid var(--gold);
+    }
+
+    .breadcrumbs {
+      font-size: 0.84rem;
+      color: #c7c1b5;
+      margin-bottom: 10px;
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .breadcrumbs a {
+      color: var(--gold-light);
+    }
+
+    .breadcrumbs a:hover {
+      text-decoration: underline;
+    }
+
+    .page-banner h1 {
+      font-size: clamp(1.9rem, 3.5vw, 2.7rem);
+      color: #fff;
+      margin-bottom: 8px;
+    }
+
+    .page-banner p {
+      color: #dcd6c9;
+      max-width: 720px;
+    }
+
+    /* Sub-nav Pills */
+    .subnav-bar {
+      background: var(--ivory-alt);
+      border-bottom: 1px solid var(--border-light);
+      padding: 14px 0;
+    }
+
+    .subnav-pills {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      padding: 8px 18px;
+      border-radius: 30px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--bg-dark);
+      background: #fff;
+      border: 1px solid rgba(20, 24, 32, 0.14);
+      transition: var(--transition);
+    }
+
+    .pill:hover,
+    .pill.active {
+      background: var(--bg-dark);
+      color: var(--gold);
+      border-color: var(--bg-dark);
+    }
+
+    /* Sections & Grids */
+    .section-pad {
+      padding: 64px 0;
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 660px;
+      margin: 0 auto 44px;
+    }
+
+    .section-header span {
+      color: var(--gold);
+      text-transform: uppercase;
+      font-size: 0.78rem;
+      letter-spacing: 2.5px;
+      font-weight: 600;
+    }
+
+    .section-header h2 {
+      font-size: 2rem;
+      color: var(--bg-dark);
+      margin-top: 6px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 26px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 32px;
+      align-items: start;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid rgba(20, 24, 32, 0.08);
+      box-shadow: var(--shadow);
+      transition: var(--transition);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(201, 168, 76, 0.45);
+    }
+
+    .card-img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      background: var(--bg-dark-soft);
+    }
+
+    .card-body {
+      padding: 24px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card-meta {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--gold);
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .card-body h3 {
+      font-size: 1.35rem;
+      margin-bottom: 10px;
+      color: var(--bg-dark);
+    }
+
+    .card-body p {
+      color: var(--text-muted);
+      font-size: 0.94rem;
+      margin-bottom: 18px;
+      flex: 1;
+    }
+
+    .price-tag {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--bg-dark);
+      margin-bottom: 14px;
+    }
+
+    .price-tag span {
+      font-size: 0.82rem;
+      font-weight: 400;
+      color: var(--text-muted);
+    }
+
+    .feature-list {
+      list-style: none;
+      margin: 14px 0 22px;
+    }
+
+    .feature-list li {
+      padding: 6px 0;
+      border-bottom: 1px dashed rgba(20, 24, 32, 0.1);
+      font-size: 0.93rem;
+      color: var(--text-main);
+    }
+
+    .feature-list li::before {
+      content: "✦";
+      color: var(--gold);
+      margin-right: 10px;
+    }
+
+    /* Tables */
+    .menu-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #fff;
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .menu-table th, .menu-table td {
+      padding: 14px 18px;
+      text-align: left;
+      border-bottom: 1px solid rgba(20, 24, 32, 0.08);
+    }
+
+    .menu-table th {
+      background: var(--bg-dark);
+      color: var(--gold);
+      font-family: 'Playfair Display', serif;
+      font-size: 1.05rem;
+    }
+
+    .menu-table tr:hover td {
+      background: var(--ivory);
+    }
+
+    /* Booking Calculator */
+    .calc-box {
+      background: #fff;
+      border-radius: var(--radius);
+      padding: 30px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border-light);
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--bg-dark);
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 8px;
+      border: 1px solid #d0cbc0;
+      font-family: inherit;
+      font-size: 0.95rem;
+      background: var(--ivory);
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--gold);
+      background: #fff;
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      background: var(--ivory);
+      border-radius: 8px;
+      margin-bottom: 8px;
+      font-size: 0.9rem;
+    }
+
+    .checkbox-row label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0;
+      cursor: pointer;
+    }
+
+    .summary-card {
+      background: var(--bg-dark);
+      color: var(--ivory);
+      border-radius: var(--radius);
+      padding: 30px;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(201, 168, 76, 0.35);
+    }
+
+    .summary-card h3 {
+      color: var(--gold);
+      margin-bottom: 18px;
+      font-size: 1.4rem;
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      font-size: 0.95rem;
+    }
+
+    .summary-total {
+      display: flex;
+      justify-content: space-between;
+      padding: 16px 0 6px;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--gold-light);
+    }
+
+    /* Stats Bar */
+    .stats-bar {
+      background: var(--bg-dark);
+      color: var(--ivory);
+      padding: 36px 0;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 20px;
+      text-align: center;
+    }
+
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.1rem;
+      color: var(--gold);
+    }
+
+    .stat-label {
+      font-size: 0.85rem;
+      color: #d7d2c8;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    /* Modal */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 24, 32, 0.78);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 2000;
+      padding: 20px;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: #fff;
+      max-width: 480px;
+      width: 100%;
+      border-radius: var(--radius);
+      padding: 32px;
+      text-align: center;
+      border-top: 4px solid var(--gold);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.4);
+    }
+
+    .modal-box h3 {
+      font-size: 1.6rem;
+      color: var(--bg-dark);
+      margin-bottom: 10px;
+    }
+
+    .modal-box p {
+      color: var(--text-muted);
+      margin-bottom: 20px;
+      font-size: 0.95rem;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--bg-dark);
+      color: #d8d3c8;
+      padding: 56px 0 24px;
+      border-top: 2px solid var(--gold);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 30px;
+      margin-bottom: 36px;
+    }
+
+    footer h4 {
+      color: var(--gold);
+      margin-bottom: 14px;
+      font-size: 1.1rem;
+    }
+
+    footer ul {
+      list-style: none;
+    }
+
+    footer li {
+      margin-bottom: 8px;
+      font-size: 0.9rem;
+    }
+
+    footer a:hover {
+      color: var(--gold);
+    }
+
+    .footer-bottom {
+      text-align: center;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      font-size: 0.84rem;
+      color: #a9a396;
+    }
+
+    @media (max-width: 960px) {
+      .nav-menu, .nav-cta {
+        display: none;
+      }
+      .mobile-toggle {
+        display: block;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header & Nested Navigation -->
+  <header>
+    <div class="container nav-wrapper">
+      <div class="brand" onclick="showPage('home', event)">
+        <span class="brand-title">The Sahyadri Grand</span>
+        <span class="brand-sub">Pune • Luxury Heritage Hotel</span>
+      </div>
+
+      <ul class="nav-menu">
+        <li class="nav-item">
+          <a href="#" class="nav-link active" data-page="home" onclick="showPage('home', event)">Home</a>
+        </li>
+
+        <li class="nav-item">
+          <a href="#" class="nav-link" data-page="rooms-overview" onclick="showPage('rooms-overview', event)">Rooms & Suites ▾</a>
+          <ul class="dropdown">
+            <li><a href="#" data-page="rooms-overview" onclick="showPage('rooms-overview', event)">All Rooms Overview</a></li>
+            <li><a href="#" data-page="room-deluxe" onclick="showPage('room-deluxe', event)">Deluxe Heritage Room</a></li>
+            <li><a href="#" data-page="room-royal" onclick="showPage('room-royal', event)">Royal Sahyadri Suite</a></li>
+            <li><a href="#" data-page="room-villa" onclick="showPage('room-villa', event)">Poolside Villa</a></li>
+          </ul>
+        </li>
+
+        <li class="nav-item">
+          <a href="#" class="nav-link" data-page="dining-overview" onclick="showPage('dining-overview', event)">Dining ▾</a>
+          <ul class="dropdown">
+            <li><a href="#" data-page="dining-overview" onclick="showPage('dining-overview', event)">All Restaurants Overview</a></li>
+            <li><a href="#" data-page="dining-deccan" onclick="showPage('dining-deccan', event)">The Deccan Table</a></li>
+            <li><a href="#" data-page="dining-rooftop" onclick="showPage('dining-rooftop', event)">Poona Rooftop Bar</a></li>
+          </ul>
+        </li>
+
+        <li class="nav-item">
+          <a href="#" class="nav-link" data-page="facilities-overview" onclick="showPage('facilities-overview', event)">Facilities ▾</a>
+          <ul class="dropdown">
+            <li><a href="#" data-page="facilities-overview" onclick="showPage('facilities-overview', event)">Facilities Overview</a></li>
+            <li><a href="#" data-page="fac-spa" onclick="showPage('fac-spa', event)">Ayurvedic Spa & Wellness</a></li>
+            <li><a href="#" data-page="fac-pool" onclick="showPage('fac-pool', event)">Infinity Pool & Gym</a></li>
+            <li><a href="#" data-page="fac-banquet" onclick="showPage('fac-banquet', event)">Banquet & Conferences</a></li>
+          </ul>
+        </li>
+
+        <li class="nav-item">
+          <a href="#" class="nav-link" data-page="contact" onclick="showPage('contact', event)">Contact</a>
+        </li>
+      </ul>
+
+      <div class="nav-cta">
+        <a href="#" class="btn-gold" onclick="showPage('booking', event)">Book Now</a>
+      </div>
+
+      <button class="mobile-toggle" onclick="toggleMobileMenu()" aria-label="Toggle Menu">☰</button>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div class="mobile-drawer" id="mobileDrawer">
+      <a href="#" onclick="showPage('home', event)">Home</a>
+      <a href="#" onclick="showPage('rooms-overview', event)">Rooms & Suites</a>
+      <div class="mobile-sub">
+        <a href="#" onclick="showPage('room-deluxe', event)">Deluxe Heritage Room</a>
+        <a href="#" onclick="showPage('room-royal', event)">Royal Sahyadri Suite</a>
+        <a href="#" onclick="showPage('room-villa', event)">Poolside Villa</a>
+      </div>
+      <a href="#" onclick="showPage('dining-overview', event)">Dining</a>
+      <div class="mobile-sub">
+        <a href="#" onclick="showPage('dining-deccan', event)">The Deccan Table</a>
+        <a href="#" onclick="showPage('dining-rooftop', event)">Poona Rooftop Bar</a>
+      </div>
+      <a href="#" onclick="showPage('facilities-overview', event)">Facilities</a>
+      <div class="mobile-sub">
+        <a href="#" onclick="showPage('fac-spa', event)">Ayurvedic Spa & Wellness</a>
+        <a href="#" onclick="showPage('fac-pool', event)">Infinity Pool & Gym</a>
+        <a href="#" onclick="showPage('fac-banquet', event)">Banquet & Conferences</a>
+      </div>
+      <a href="#" onclick="showPage('contact', event)">Contact</a>
+      <a href="#" class="btn-gold" style="text-align:center; margin-top:12px;" onclick="showPage('booking', event)">Book Your Stay</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- ================= HOME PAGE ================= -->
+   <section id="home" class="page-section active">
+      <div class="hero">
+        <div class="container">
+          <span class="hero-tag">Est. 2012 • Koregaon Park, Pune</span>
+          <h1>Timeless Maratha Elegance Meets Modern Luxury</h1>
+          <p>Experience curated hospitality at The Sahyadri Grand Hotel—featuring royal suites, authentic Maharashtrian fine dining, an Ayurvedic spa, and panoramic views of the Sahyadri hills.</p>
+          <div class="hero-actions">
+            <a href="#" class="btn-gold" onclick="showPage('booking', event)">Reserve Your Stay</a>
+            <a href="#" class="btn-outline" onclick="showPage('rooms-overview', event)">Explore Rooms & Suites</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="stats-bar">
+        <div class="container stats-grid">
+          <div><div class="stat-num">120+</div><div class="stat-label">Luxury Rooms & Villas</div></div>
+          <div><div class="stat-num">4.9★</div><div class="stat-label">Guest Rating</div></div>
+          <div><div class="stat-num">3</div><div class="stat-label">Awarded Dining Venues</div></div>
+          <div><div class="stat-num">24/7</div><div class="stat-label">Concierge & Butler</div></div>
+        </div>
+      </div>
+
+      <div class="section-pad">
+        <div class="container">
+          <div class="section-header">
+            <span>Signature Experiences</span>
+            <h2>Explore Our World</h2>
+          </div>
+          <div class="grid-3">
+            <div class="card">
+              <img class="card-img" src="https://images.unsplash.com/photo-1618773928121-c32242e63f39?auto=format&fit=crop&w=900&q=80" alt="Rooms and Suites" />
+              <div class="card-body">
+                <div class="card-meta">Accommodation</div>
+                <h3>Rooms & Royal Suites</h3>
+                <p>From Deluxe Heritage Rooms to private Poolside Villas, every space is tailored for serene comfort.</p>
+                <a href="#" class="btn-outline-dark" onclick="showPage('rooms-overview', event)">View All Rooms →</a>
+              </div>
+            </div>
+
+            <div class="card">
+              <img class="card-img" src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=900&q=80" alt="Fine Dining" />
+              <div class="card-body">
+                <div class="card-meta">Culinary Art</div>
+                <h3>Fine Dining & Rooftop Bar</h3>
+                <p>Savor royal Peshwai recipes at The Deccan Table or handcrafted cocktails overlooking Pune's skyline.</p>
+                <a href="#" class="btn-outline-dark" onclick="showPage('dining-overview', event)">Explore Dining →</a>
+              </div>
+            </div>
+
+            <div class="card">
+              <img class="card-img" src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=900&q=80" alt="Ayurvedic Spa" />
+              <div class="card-body">
+                <div class="card-meta">Wellness & Events</div>
+                <h3>Spa, Pool & Banquets</h3>
+                <p>Rejuvenate at our Ayurvedic spa, unwind by the infinity pool, or host grand celebrations.</p>
+                <a href="#" class="btn-outline-dark" onclick="showPage('facilities-overview', event)">See Facilities →</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ROOMS OVERVIEW ================= -->
+    <section id="rooms-overview" class="page-section">
+      <div class="page-banner">
+        <div class="container">
+          <div class="breadcrumbs">
+            <a href="#" onclick="showPage('home', event)">Home</a> › <span>Rooms & Suites</span>
+          </div>
+          <h1>Rooms & Suites</h1>
+          <p>Choose your sanctuary from our three signature accommodation categories in the heart of Pune.</p>
+        </div>
+      </div>
+      <div class="subnav-bar">
+        <div class="container subnav-pills">
+          <a href="#" class="pill active" onclick="showPage('rooms-overview', event)">All Rooms</a>
+          <a href="#" class="pill" onclick="showPage('room-deluxe', event)">Deluxe Heritage Room</a>
+          <a href="#" class="pill" onclick="showPage('room-royal', event)">Royal Sahyadri Suite</a>
+          <a href="#" class="pill" onclick="showPage('room-villa', event)">Poolside Villa</a>
+        </div>
+      </div>
+
+      <div class="section-pad">
+        <div class="container grid-3">
+          <div class="card">
+            <img class="card-img" src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=900&q=80" alt="Deluxe Heritage Room" />
+            <div class="card-body">
+              <div class="card-meta">420 sq. ft. • City View</div>
+              <h3>Deluxe Heritage Room</h3>
+              <p>Classic teak interiors, plush king bed, marble rain shower, and complimentary breakfast.</p>
+              <div class="price-tag">₹6,500 <span>/ night + GST</span></div>
+              <a href="#" class="btn-outline-dark" onclick="showPage('room-deluxe', event)">View Details →</a>
+            </div>
+          </div>
+
+          <div class="card">
+            <img class="card-img" src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=900&q=80" alt="Royal Sahyadri Suite" />
+            <div class="card-body">
+              <div class="card-meta">780 sq. ft. • Panoramic Balcony</div>
+              <h3>Royal Sahyadri Suite</h3>
+              <p>Separate living lounge, soaking tub, dedicated butler service, and private hill-view balcony.</p>
+              <div class="price-tag">₹11,500 <span>/ night + GST</span></div>
+              <a href="#" class="btn-outline-dark" onclick="showPage('room-royal', event)">View Details →</a>
+            </div>
+          </div>
+
+          <div class="card">
+            <img class="card-img" src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=900&q=80" alt="Poolside Villa" />
+            <div class="card-body">
+              <div class="card-meta">1,250 sq. ft. • Private Plunge Pool</div>
+              <h3>Poolside Villa</h3>
+              <p>Secluded luxury villa with private plunge pool, courtyard dining deck, and complimentary spa pass.</p>
+              <div class="price-tag">₹18,000 <span>/ night + GST</span></div>
+              <a href="#" class="btn-outline-dark" onclick="showPage('room-villa', event)">View Details →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ROOM SUB-PAGE 1: DELUXE ================= -->
+    <section id="room-deluxe" class="page-section">
+      <div class="page-banner">
+        <div class="container">
+          <div class="breadcrumbs">
+            <a href="#" onclick="showPage('home', event)">Home</a> ›
+            <a href="#" onclick="showPage('rooms-overview', event)">Rooms & Suites</a> ›
+            <span>Deluxe Heritage Room</span>
+          </div>
+          <h1>Deluxe Heritage Room</h1>
+          <p>Refined comfort blending Pune's colonial charm with modern business and leisure amenities.</p>
+        </div>
+      </div>
+      <div class="subnav-bar">
+        <div class="container subnav-pills">
+          <a href="#" class="pill" onclick="showPage('rooms-overview', event)">All Rooms</a>
+          <a href="#" class="pill active" onclick="showPage('room-deluxe', event)">Deluxe Heritage Room</a>
+          <a href="#" class="pill" onclick="showPage('room-royal', event)">Royal Sahyadri Suite</a>
+          <a href="#" class="pill" onclick="showPage('room-villa', event)">Poolside Villa</a>
+        </div>
+      </div>
+      <div class="section-pad">
+        <div class="container grid-2">
+          <img src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=1000&q=80" alt="Deluxe Room" style="width:100%; border-radius:12px; box-shadow:var(--shadow);" />
+          <div>
+            <div class="card-meta">₹6,500 per night + 12% GST</div>
+            <h2 style="margin-bottom:14px;">Room Highlights</h2>
+            <p style="color:var(--text-muted);">Ideal for solo travelers and couples looking for calm elegance in Koregaon Park. Enjoy handcrafted wooden furnishings, blackout drapes, and high-speed Wi-Fi.</p>
+            <ul class="feature-list">
+              <li>Area: 420 sq. ft. (39 sq. m.)</li>
+              <li>King-size orthopedic bed with 400-thread-count linen</li>
+              <li>Italian marble bathroom with rain shower</li>
+              <li>Complimentary breakfast buffet at The Deccan Table</li>
+              <li>Smart 55" TV, Nespresso coffee maker & mini-bar</li>
+            </ul>
+            <a href="#" class="btn-gold" onclick="selectRoomAndBook('deluxe', event)">Book Deluxe Room</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ROOM SUB-PAGE 2: ROYAL SUITE ================= -->
+    <section id="room-royal" class="page-section">
+      <div class="page-banner">
+        <div class="container">
+          <div class="breadcrumbs">
+            <a href="#" onclick="showPage('home', event)">Home</a> ›
+            <a href="#" onclick="showPage('rooms-overview', event)">Rooms & Suites</a> ›
+            <span>Royal Sahyadri Suite</span>
+          </div>
+          <h1>Royal Sahyadri Suite</h1>
+          <p>Elevated living with a separate parlor, freestanding bathtub, and panoramic Sahyadri views.</p>
+        </div>
+      </div>
+      <div class="subnav-bar">
+        <div class="container subnav-pills">
+          <a href="#" class="pill" onclick="showPage('rooms-overview', event)">All Rooms</a>
+          <a href="#" class="pill" onclick="showPage('room-deluxe', event)">Deluxe Heritage Room</a>
+          <a href="#" class="pill active" onclick="showPage('room-royal', event)">Royal Sahyadri Suite</a>
+          <a href="#" class="pill" onclick="showPage('room-villa', event)">Poolside Villa</a>
+        </div>
+      </div>
+      <div class="section-pad">
+        <div class="container grid-2">
+          <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1000&q=80" alt="Royal Suite" style="width:100%; border-radius:12px; box-shadow:var(--shadow);" />
+          <div>
+            <div class="card-meta">₹11,500 per night + 12% GST</div>
+            <h2 style="margin-bottom:14px;">Suite Privileges</h2>
+            <p style="color:var(--text-muted);">Designed for extended stays and celebrations, featuring an expansive living room and direct sunset views over the hills.</p>
+            <ul class="feature-list">
+              <li>Area: 780 sq. ft. with private balcony</li>
+              <li>24/7 dedicated butler service</li>
+              <li>Deep soaking tub & luxury Ayurvedic bath amenities</li>
+              <li>Complimentary evening high-tea at Poona Rooftop Bar</li>
+              <li>Late check-out until 2:00 PM (subject to availability)</li>
+            </ul>
+            <a href="#" class="btn-gold" onclick="selectRoomAndBook('royal', event)">Book Royal Suite</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ROOM SUB-PAGE 3: VILLA ================= -->
+    <section id="room-villa" class="page-section">
+      <div class="page-banner">
+        <div class="container">
+          <div class="breadcrumbs">
+            <a href="#" onclick="showPage('home', event)">Home</a> ›
+            <a href="#" onclick="showPage('rooms-overview', event)">Rooms & Suites</a> ›
+            <span>Poolside Villa</span>
+          </div>
+          <h1>Poolside Villa</h1>
+          <p>Our most exclusive sanctuary featuring a private temperature-controlled plunge pool and lush garden.</p>
+        </div>
+      </div>
+      <div class="subnav-bar">
+        <div class="container subnav-pills">
+          <a href="#" class="pill" onclick="showPage('rooms-overview', event)">All Rooms</a>
+          <a href="#" class="pill" onclick="showPage('room-deluxe', event)">Deluxe Heritage Room</a>
+          <a href="#" class="pill" onclick="showPage('room-royal', event)">Royal Sahyadri Suite</a>
+          <a href="#" class="pill active" onclick="showPage('room-villa', event)">Poolside Villa</a>
+        </div>
+      </div>
+      <div class="section-pad">
+        <div class="container grid-2">
+          <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1000&q=80" alt="Poolside Villa" style="width:100%; border-radius:12px; box-shadow:var(--shadow);" />
+          <div>
+            <div class="card-meta">₹18,000 per night + 12% GST</div>
+            <h2 style="margin-bottom:14px;">Villa Exclusives</h2>
+            <p style="color:var(--text-muted);">Perfect for honeymoons and private family retreats, offering complete seclusion and bespoke resort services.</p>
+            <ul class="feature-list">
+              <li>Area: 1,250 sq. ft. standalone garden villa</li>
+              <li>Private heated plunge pool & sun loungers</li>
+              <li>Complimentary airport pickup in a luxury sedan</li>
+              <li>One complimentary 60-min Abhyanga massage for two</li>
+              <li>Private in-villa candlelit dinner setup on request</li>
+            </ul>
+            <a href="#" class="btn-gold" onclick="selectRoomAndBook('villa', event)">Book Poolside Villa</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= DINING OVERVIEW ================= -->
+    <section id="dining-overview" class="page-section">
+      <div class="page-banner">
+        <div class="container">
+          <div class="breadcrumbs">
+            <a href="#" onclick="showPage('home', event)">Home</a> › <span>Dining</span>
+          </div>
+          <h1>Culinary Experiences</h1>
+          <p>Celebrate Maharashtra's rich culinary heritage alongside global gourmet craftsmanship.</p>
+        </div>
+      </div>
+      <div class="subnav-bar">
+        <div class="container subnav-pills">
+          <a href="#" class="pill active" onclick="showPage('dining-overview', event)">All Venues</a>
+          <a href="#" class="pill" onclick="showPage('dining-deccan', event)">The Deccan Table</a>
+          <a href="#" class="pill" onclick="showPage('dining-rooftop', event)">Poona Rooftop Bar</a>
+        </div>
+      </div>
+      <div class="section-pad">
+        <div class="container grid-2">
+          <div class="card">
+            <img class="card-img" src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=900&q=80" alt="The Deccan Table" />
+            <div class="card-body">
+              <div class="card-meta">All-Day Fine Dining • Lobby Level</div>
+              <h3>The Deccan Table</h3>
+              <p>Authentic royal Peshwai thalis, coastal Konkani seafood, and North Indian classics crafted from organic farm produce.</p>
+              <a href="#" class="btn-outline-dark" onclick="showPage('dining-deccan', event)">View Menu & Hours →</a>
+            </div>
+          </div>
+
+          <div class="card">
+            <img class="card-img" src="https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=900&q=80" alt="Poona Rooftop Bar" />
+            <div class="card-body">
+              <div class="card-meta">Skyline Lounge • 12th Floor</div>
+              <h3>Poona Rooftop Bar</h3>
+              <p>Handcrafted cocktails, artisan tapas, and live acoustic evenings overlooking Pune's shimmering skyline.</p>
+              <a href="#" class="btn-outline-dark" onclick="showPage('dining-rooftop', event)">View Menu & Hours →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= DINING SUB-PAGE 1: DECCAN TABLE ================= -->
+    <section id="dining-deccan" class="page-section">
+      <div class="page-banner">
+        <div class="container">
+          <div class="breadcrumbs">
+            <a href="#" onclick="showPage('home', event)">Home</a> ›
+            <a href="#" onclick="showPage('dining-overview', event)">Dining</a> ›
+            <span>The Deccan Table</span>
+          </div>
+          <h1>The Deccan Table</h1>
+          <p>Open Daily: 7:00 AM – 11:00 PM • Traditional & Contemporary Indian Cuisine</p>
+        </div>
+      </div>
+      <div class="subnav-bar">
+        <div class="container subnav-pills">
+          <a href="#" class="pill" onclick="showPage('dining-overview', event)">All Venues</a>
+          <a href="#" class="pill active" onclick="showPage('dining-deccan', event)">The Deccan Table</a>
+          <a href="#" class="pill" onclick="showPage('dining-rooftop', event)">Poona Rooftop Bar</a>
+        </div>
+      </div>
+      <div class="section-pad">
+        <div class="container">
+          <h2 style="margin-bottom:20px;">Chef's Signature Menu</h2>
+          <table class="menu-table">
+            <thead>
+              <tr><th>Dish</th><th>Description</th><th>Price (INR)</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Royal Peshwai Thali</strong></td><td>Complete festive platter with Puran Poli, Masala Bhat, Bharli Vangi, and Solkadhi</td><td>₹1,250</td></tr>
+              <tr><td><strong>Kolhapuri Mutton Rassa</strong></td><td>Slow-cooked lamb in aromatic roasted coconut and spicy Lavangi chili gravy</td><td>₹950</td></tr>
+              <tr><td><strong>Konkani Surmai Curry</strong></td><td>Fresh kingfish simmered in kokum and velvety coconut milk</td><td>₹1,050</td></tr>
+              <tr><td><strong>Truffle Malai Paneer</strong></td><td>Char-grilled cottage cheese with smoked cardamom cream sauce</td><td>₹780</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= DINING SUB-PAGE 2: ROOFTOP BAR ================= -->
+    <section id="dining-rooftop" class="page-section">
+      <div class="page-banner">
+        <div class="container">
+          <div class="breadcrumbs">
+            <a href="#" onclick="showPage('home', event)">Home</a> ›
+            <a href="#" onclick="showPage('dining-overview', event)">Dining</a> ›
+            <span>Poona Rooftop Bar</span>
+          </div>
+          <h1>Poona Rooftop Bar</h1>
+          <p>Open Daily: 5:00 PM – 1:00 AM • Skyline Views, Craft Cocktails & Global Tapas</p>
+        </div>
+      </div>
+      <div class="subnav-bar">
+        <div class="container subnav-pills">
+          <a href="#" class="pill" onclick="showPage('dining-overview', event)">All Venues</a>
+          <a href="#" class="pill" onclick="showPage('dining-deccan', event)">The Deccan Table</a>
+          <a href="#" class="pill active" onclick="showPage('dining-rooftop', event)">Poona Rooftop Bar</a>
+        </div>
+      </div>
+      <div class="section-pad">
+        <div class="container">
+          <h2 style="margin-bottom:20px;">Signature Drinks & Small Plates</h2>
+          <table class="menu-table">
+            <thead>
+              <tr><th>Item</th><th>Notes</th><th>Price (INR)</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Sahyadri Sunset</strong></td><td>Smoked kokum, botanical gin, elderflower tonic & rosemary</td><td>₹720</td></tr>
+              <tr><td><strong>Deccan Espresso Martini</strong></td><td>Chikmagalur cold brew, vodka, dark cacao liqueur</td><td>₹680</td></tr>
+              <tr><td><strong>Thecha Chicken Skewers</strong></td><td>Charcoal-grilled skewers glazed with green chili peanut thecha</td><td>₹590</td></tr>
+              <tr><td><strong>Truffle Mushroom Flatbread</strong></td><td>Sourdough crust, wild mushrooms, aged parmesan & thyme</td><td>₹620</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FACILITIES OVERVIEW ================= -->
+    <section id="facilities-overview" class="page-section">
+      <div class="page-banner">
+        <div class="container">
+          <div class="breadcrumbs">
+            <a href="#" onclick="showPage('home', event)">Home</a> › <span>Facilities</span>
+          </div>
+          <h1>Hotel Facilities & Wellness</h1>
+          <p>Every amenity is curated for total relaxation, fitness, and unforgettable celebrations.</p>
+        </div>
+      </div>
+      <div class="subnav-bar">
+        <div class="container subnav-pills">
+          <a href="#" class="pill active" onclick="showPage('facilities-overview', event)">Overview</a>
+          <a href="#" class="pill" onclick="showPage('fac-spa', event)">Ayurvedic Spa</a>
+          <a href="#" class="pill" onclick="showPage('fac-pool', event)">Infinity Pool & Gym</a>
+          <a href="#" class="pill" onclick="showPage('fac-banquet', event)">Banquet & Conferences</a>
+        </div>
+      </div>
+      <div class="section-pad">
+        <div class="container grid-3">
+          <div class="card">
+            <img class="card-img" src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=900&q=80" alt="Spa" />
+            <div class="card-body">
+              <div class="card-meta">Holistic Healing</div>
+              <h3>Ayurvedic Spa & Wellness</h3>
+              <p>Traditional Abhyanga, Shirodhara, and aromatherapy rituals by certified therapists.</p>
+              <a href="#" class="btn-outline-dark" onclick="showPage('fac-spa', event)">Explore Spa →</a>
+            </div>
+          </div>
+
+          <div class="card">
+            <img class="card-img" src="https://images.unsplash.com/photo-1575429198097-0414ec08e8cd?auto=format&fit=crop&w=900&q=80" alt="Pool" />
+            <div class="card-body">
+              <div class="card-meta">Active Leisure</div>
+              <h3>Infinity Pool & Gym</h3>
+              <p>Temperature-controlled rooftop infinity pool paired with a 24-hour Technogym studio.</p>
+              <a href="#" class="btn-outline-dark" onclick="showPage('fac-pool', event)">Explore Pool & Gym →</a>
+            </div>
+          </div>
+
+          <div class="card">
+            <img class="card-img" src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=900&q=80" alt="Banquet" />
+            <div class="card-body">
+              <div class="card-meta">Events & Weddings</div>
+              <h3>Banquet & Conferences</h3>
+              <p>Grand ballroom for up to 500 guests and modern executive boardrooms with AV support.</p>
+              <a href="#" class="btn-outline-dark" onclick="showPage('fac-banquet', event)">Explore Venues →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FACILITY SUB-PAGE 1: SPA ================= -->
+    <section id="fac-spa" class="page-section">
+      <div class="page-banner">
+        <div class="container">
+          <div class="breadcrumbs">
+            <a href="#" onclick="showPage('home', event)">Home</a> ›
+            <a href="#" onclick="showPage('facilities-overview', event)">Facilities</a> ›
+            <span>Ayurvedic Spa</span>
+          </div>
+          <h1>Ayurvedic Spa & Wellness</h1>
+          <p>Restore balance through ancient Indian wellness rituals and organic herbal oils.</p>
+        </div>
+      </div>
+      <div class="subnav-bar">
+        <div class="container subnav-pills">
+          <a href="#" class="pill" onclick="showPage('facilities-overview', event)">Overview</a>
+          <a href="#" class="pill active" onclick="showPage('fac-spa', event)">Ayurvedic Spa</a>
+          <a href="#" class="pill" onclick="showPage('fac-pool', event)">Infinity Pool & Gym</a>
+          <a href="#" class="pill" onclick="showPage('fac-banquet', event)">Banquet & Conferences</a>
+        </div>
+      </div>
+      <div class="section-pad">
+        <div class="container">
+          <table class="menu-table">
+            <thead>
+              <tr><th>Therapy</th><th>Duration</th><th>Price (INR)</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Royal Abhyanga Massage</strong></td><td>60 mins</td><td>₹3,200</td></tr>
+              <tr><td><strong>Shirodhara Stress Relief</strong></td><td>75 mins</td><td>₹4,000</td></tr>
+              <tr><td><strong>Sahyadri Couples Ritual</strong></td><td>120 mins</td><td>₹8,500</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FACILITY SUB-PAGE 2: POOL ================= -->
+    <section id="fac-pool" class="page-section">
+      <div class="page-banner">
+        <div class="container">
+          <div class="breadcrumbs">
+            <a href="#" onclick="showPage('home', event)">Home</a> ›
+            <a href="#" onclick="showPage('facilities-overview', event)">Facilities</a> ›
+            <span>Infinity Pool & Gym</span>
+          </div>
+          <h1>Infinity Pool & Fitness Studio</h1>
+          <p>Rooftop swimming with city panoramas and 24/7 modern fitness equipment.</p>
+        </div>
+      </div>
+      <div class="subnav-bar">
+        <div class="container subnav-pills">
+          <a href="#" class="pill" onclick="showPage('facilities-overview', event)">Overview</a>
+          <a href="#" class="pill" onclick="showPage('fac-spa', event)">Ayurvedic Spa</a>
+          <a href="#" class="pill active" onclick="showPage('fac-pool', event)">Infinity Pool & Gym</a>
+          <a href="#" class="pill" onclick="showPage('fac-banquet', event)">Banquet & Conferences</a>
+        </div>
+      </div>
+      <div class="section-pad">
+        <div class="container grid-2">
+          <img src="https://images.unsplash.com/photo-1575429198097-0414ec08e8cd?auto=format&fit=crop&w=1000&q=80" alt="Infinity Pool" style="width:100%; border-radius:12px; box-shadow:var(--shadow);" />
+          <div>
+            <h2>Pool & Gym Highlights</h2>
+            <ul class="feature-list">
+              <li>Heated rooftop infinity pool (6:00 AM – 10:00 PM)</li>
+              <li>Dedicated kids' splash zone & poolside cabanas</li>
+              <li>24/7 Technogym cardio & free weights studio</li>
+              <li>Complimentary yoga sessions every morning at 7:00 AM</li>
+              <li>Steam room & dry sauna access for all in-house guests</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FACILITY SUB-PAGE 3: BANQUET ================= -->
+    <section id="fac-banquet" class="page-section">
+      <div class="page-banner">
+        <div class="container">
+          <div class="breadcrumbs">
+            <a href="#" onclick="showPage('home', event)">Home</a> ›
+            <a href="#" onclick="showPage('facilities-overview', event)">Facilities</a> ›
+            <span>Banquet & Conferences</span>
+          </div>
+          <h1>Banquet & Conference Halls</h1>
+          <p>Host royal weddings, corporate summits, and private celebrations seamlessly.</p>
+        </div>
+      </div>
+      <div class="subnav-bar">
+        <div class="container subnav-pills">
+          <a href="#" class="pill" onclick="showPage('facilities-overview', event)">Overview</a>
+          <a href="#" class="pill" onclick="showPage('fac-spa', event)">Ayurvedic Spa</a>
+          <a href="#" class="pill" onclick="showPage('fac-pool', event)">Infinity Pool & Gym</a>
+          <a href="#" class="pill active" onclick="showPage('fac-banquet', event)">Banquet & Conferences</a>
+        </div>
+      </div>
+      <div class="section-pad">
+        <div class="container">
+          <table class="menu-table">
+            <thead>
+              <tr><th>Venue Name</th><th>Area</th><th>Capacity</th><th>Best For</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>The Maratha Grand Ballroom</strong></td><td>8,500 sq. ft.</td><td>500 Guests</td><td>Weddings & Receptions</td></tr>
+              <tr><td><strong>Shivneri Lawn</strong></td><td>12,000 sq. ft.</td><td>700 Guests</td><td>Open-Air Galas</td></tr>
+              <tr><td><strong>Sahyadri Boardroom</strong></td><td>950 sq. ft.</td><td>24 Guests</td><td>Executive Meetings</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= BOOKING CALCULATOR PAGE ================= -->
+    <section id="booking" class="page-section">
+      <div class="page-banner">
+        <div class="container">
+          <div class="breadcrumbs">
+            <a href="#" onclick="showPage('home', event)">Home</a> › <span>Book Your Stay</span>
+          </div>
+          <h1>Reservation & Tariff Calculator</h1>
+          <p>Customize your stay and see an instant INR breakdown including 12% GST.</p>
+        </div>
+      </div>
+
+      <div class="section-pad">
+        <div class="container grid-2">
+          <form class="calc-box" id="bookingForm" onsubmit="confirmBooking(event)">
+            <h3 style="margin-bottom:18px; color:var(--bg-dark);">Guest & Stay Details</h3>
+            <div class="form-group">
+              <label for="guestName">Full Name</label>
+              <input type="text" id="guestName" class="form-control" placeholder="e.g. Aarav Deshmukh" required />
+            </div>
+
+            <div class="form-group">
+              <label for="roomType">Select Room Category</label>
+              <select id="roomType" class="form-control" onchange="calculateTotal()">
+                <option value="deluxe" data-price="6500">Deluxe Heritage Room — ₹6,500 / night</option>
+                <option value="royal" data-price="11500">Royal Sahyadri Suite — ₹11,500 / night</option>
+                <option value="villa" data-price="18000">Poolside Villa — ₹18,000 / night</option>
+              </select>
+            </div>
+
+            <div class="grid-2" style="gap:16px;">
+              <div class="form-group">
+                <label for="nights">Number of Nights</label>
+                <input type="number" id="nights" class="form-control" min="1" max="30" value="2" oninput="calculateTotal()" required />
+              </div>
+              <div class="form-group">
+                <label for="roomsCount">Number of Rooms</label>
+                <input type="number" id="roomsCount" class="form-control" min="1" max="10" value="1" oninput="calculateTotal()" required />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>Optional Add-ons</label>
+              <div class="checkbox-row">
+                <label><input type="checkbox" class="addon-cb" value="1200" onchange="calculateTotal()" /> Airport Luxury Sedan Pickup</label>
+                <span>+₹1,200</span>
+              </div>
+              <div class="checkbox-row">
+                <label><input type="checkbox" class="addon-cb" value="2500" onchange="calculateTotal()" /> Couples Ayurvedic Spa Session</label>
+                <span>+₹2,500</span>
+              </div>
+              <div class="checkbox-row">
+                <label><input type="checkbox" class="addon-cb" value="1800" onchange="calculateTotal()" /> Candlelit Rooftop Dinner</label>
+                <span>+₹1,800</span>
+              </div>
+            </div>
+
+            <button type="submit" class="btn-gold" style="width:100%; padding:13px; font-size:1rem;">Confirm Reservation</button>
+          </form>
+
+          <div class="summary-card">
+            <h3>Live Tariff Summary</h3>
+            <div class="summary-row">
+              <span>Room Base Tariff</span>
+              <span id="sumRoom">₹13,000</span>
+            </div>
+            <div class="summary-row">
+              <span>Selected Add-ons</span>
+              <span id="sumAddons">₹0</span>
+            </div>
+            <div class="summary-row">
+              <span>Subtotal</span>
+              <span id="sumSubtotal">₹13,000</span>
+            </div>
+            <div class="summary-row">
+              <span>GST (12%)</span>
+              <span id="sumGst">₹1,560</span>
+            </div>
+            <div class="summary-total">
+              <span>Total Payable</span>
+              <span id="sumTotal">₹14,560</span>
+            </div>
+            <p style="font-size:0.82rem; color:#c8c2b6; margin-top:16px;">
+              * Free cancellation up to 24 hours before check-in. Check-in: 2:00 PM | Check-out: 11:00 AM.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CONTACT PAGE ================= -->
+    <section id="contact" class="page-section">
+      <div class="page-banner">
+        <div class="container">
+          <div class="breadcrumbs">
+            <a href="#" onclick="showPage('home', event)">Home</a> › <span>Contact Us</span>
+          </div>
+          <h1>Get In Touch</h1>
+          <p>Our concierge desk is available 24/7 to assist with bookings, events, and special requests.</p>
+        </div>
+      </div>
+
+      <div class="section-pad">
+        <div class="container grid-2">
+          <div>
+            <h2 style="margin-bottom:16px;">Hotel Address</h2>
+            <p style="color:var(--text-muted); margin-bottom:20px;">
+              <strong>The Sahyadri Grand Hotel</strong><br />
+              Plot 14, Lane 7, Koregaon Park,<br />
+              Pune, Maharashtra 411001, India
+            </p>
+            <ul class="feature-list">
+              <li>Reservations: +91 20 6789 4321</li>
+              <li>Events & Weddings: +91 98230 11223</li>
+              <li>Email: concierge@sahyadrigrand.in</li>
+            </ul>
+          </div>
+
+          <form class="calc-box" onsubmit="event.preventDefault(); alert('Thank you! Your message has been sent to our Pune concierge team.'); this.reset();">
+            <h3 style="margin-bottom:16px;">Send an Inquiry</h3>
+            <div class="form-group">
+              <label>Your Name</label>
+              <input type="text" class="form-control" required />
+            </div>
+            <div class="form-group">
+              <label>Email Address</label>
+              <input type="email" class="form-control" required />
+            </div>
+            <div class="form-group">
+              <label>Message</label>
+              <textarea rows="4" class="form-control" required></textarea>
+            </div>
+            <button type="submit" class="btn-gold">Send Message</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Confirmation Modal -->
+  <div class="modal-overlay" id="confirmModal">
+    <div class="modal-box">
+      <h3>Reservation Confirmed!</h3>
+      <p id="modalText">Your stay at The Sahyadri Grand Hotel has been reserved.</p>
+      <button class="btn-gold" onclick="closeModal()">Done</button>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>The Sahyadri Grand</h4>
+          <p style="font-size:0.9rem; line-height:1.7;">A sanctuary of heritage luxury in Koregaon Park, Pune—designed for unforgettable stays, culinary indulgence, and holistic wellness.</p>
+        </div>
+        <div>
+          <h4>Rooms & Suites</h4>
+          <ul>
+            <li><a href="#" onclick="showPage('room-deluxe', event)">Deluxe Heritage Room</a></li>
+            <li><a href="#" onclick="showPage('room-royal', event)">Royal Sahyadri Suite</a></li>
+            <li><a href="#" onclick="showPage('room-villa', event)">Poolside Villa</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Dining & Wellness</h4>
+          <ul>
+            <li><a href="#" onclick="showPage('dining-deccan', event)">The Deccan Table</a></li>
+            <li><a href="#" onclick="showPage('dining-rooftop', event)">Poona Rooftop Bar</a></li>
+            <li><a href="#" onclick="showPage('fac-spa', event)">Ayurvedic Spa</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="#" onclick="showPage('booking', event)">Book Your Stay</a></li>
+            <li><a href="#" onclick="showPage('fac-banquet', event)">Banquet & Events</a></li>
+            <li><a href="#" onclick="showPage('contact', event)">Contact Concierge</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        © 2026 The Sahyadri Grand Hotel, Pune. All Rights Reserved.
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function showPage(pageId, event) {
+      if (event) event.preventDefault();
+
+      // Hide all pages
+      document.querySelectorAll('.page-section').forEach(sec => {
+        sec.classList.remove('active');
+      });
+
+      // Show requested page
+      const target = document.getElementById(pageId);
+      if (target) {
+        target.classList.add('active');
+      }
+
+      // Highlight active nav links
+      document.querySelectorAll('.nav-link, .dropdown a').forEach(link => {
+        link.classList.remove('active');
+        if (link.getAttribute('data-page') === pageId) {
+          link.classList.add('active');
+        }
+      });
+
+      // Close mobile drawer if open
+      const drawer = document.getElementById('mobileDrawer');
+      if (drawer) drawer.classList.remove('open');
+
+      // Scroll smoothly to top
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleMobileMenu() {
+      const drawer = document.getElementById('mobileDrawer');
+      drawer.classList.toggle('open');
+    }
+
+    function selectRoomAndBook(roomKey, event) {
+      if (event) event.preventDefault();
+      const select = document.getElementById('roomType');
+      select.value = roomKey;
+      calculateTotal();
+      showPage('booking', event);
+    }
+
+    function formatINR(amount) {
+      return '₹' + Math.round(amount).toLocaleString('en-IN');
+    }
+
+    function calculateTotal() {
+      const select = document.getElementById('roomType');
+      const selectedOption = select.options[select.selectedIndex];
+      const rate = parseFloat(selectedOption.getAttribute('data-price')) || 0;
+      const nights = Math.max(1, parseInt(document.getElementById('nights').value, 10) || 1);
+      const rooms = Math.max(1, parseInt(document.getElementById('roomsCount').value, 10) || 1);
+
+      const roomTotal = rate * nights * rooms;
+
+      let addonsTotal = 0;
+      document.querySelectorAll('.addon-cb:checked').forEach(cb => {
+        addonsTotal += parseFloat(cb.value) || 0;
+      });
+
+      const subtotal = roomTotal + addonsTotal;
+      const gst = subtotal * 0.12;
+      const total = subtotal + gst;
+
+      document.getElementById('sumRoom').textContent = formatINR(roomTotal);
+      document.getElementById('sumAddons').textContent = formatINR(addonsTotal);
+      document.getElementById('sumSubtotal').textContent = formatINR(subtotal);
+      document.getElementById('sumGst').textContent = formatINR(gst);
+      document.getElementById('sumTotal').textContent = formatINR(total);
+    }
+
+    function confirmBooking(event) {
+      event.preventDefault();
+      const name = document.getElementById('guestName').value.trim() || 'Guest';
+      const total = document.getElementById('sumTotal').textContent;
+      const select = document.getElementById('roomType');
+      const roomText = select.options[select.selectedIndex].text.split('—')[0].trim();
+      const bookingId = 'SG' + Math.floor(100000 + Math.random() * 900000);
+
+      document.getElementById('modalText').textContent =
+        `Thank you, ${name}! Your reservation (${bookingId}) for ${roomText} is confirmed. Total payable including 12% GST: ${total}.`;
+      document.getElementById('confirmModal').classList.add('open');
+    }
+
+    function closeModal() {
+      document.getElementById('confirmModal').classList.remove('open');
+    }
+
+    // Initialize calculator on load
+    calculateTotal();
+  </script>
+</body>
+</html>
